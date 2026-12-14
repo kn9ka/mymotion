@@ -3,6 +3,13 @@ import { GithubIcon } from '@/shared/ui/shadcn/icons';
 
 const experiments = [
   {
+    title: 'Evirma',
+    desc: 'Download photos and videos from Wildberries.',
+    stack: ['React', 'TypeScript'],
+    link: 'https://evirma.knyaka.dev',
+    github: 'https://github.com/kn9ka/wb-image-download',
+  },
+  {
     title: 'Vocabulary trainer',
     desc: 'Learn. Train. No frameworks.',
     stack: ['Webpack', 'TS'],
