@@ -1,5 +1,1 @@
-import { Index } from '@/pages/index';
-
-export default function IndexRoute() {
-  return <Index />;
-}
+export { Index as default } from '@/pages/index';

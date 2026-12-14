@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/knip/schema.json",
   "entry": ["cloudflare.config.ts", "workers/app.ts"],
+  "ignoreDependencies": ["@react-router/node"],
   "react-router": {
     "config": ["react-router.config.ts"]
   }

@@ -2,10 +2,11 @@ import type { PropsWithChildren } from 'react';
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router';
 
 import { getThemeInitScript } from '@/shared/lib/theme';
+import { BackgroundPaths } from '@/shared/ui/shadcn/background-paths';
 
 import { getSiteLinks, getSiteMeta } from '@/app/config';
-import { AppProviders } from '@/app/providers';
-import { AppShell } from '@/app/ui';
+import { AnalyticsProvider } from '@/app/providers/analytics';
+import { ThemeProvider } from '@/app/providers/theme';
 
 import './app.css';
 
@@ -43,10 +44,16 @@ export const Layout = ({ children }: PropsWithChildren) => {
 
 export default function App() {
   return (
-    <AppProviders>
-      <AppShell>
-        <Outlet />
-      </AppShell>
-    </AppProviders>
+    <>
+      <ThemeProvider>
+        <div className="relative isolate min-h-dvh">
+          <BackgroundPaths />
+          <div className="relative z-10">
+            <Outlet />
+          </div>
+        </div>
+      </ThemeProvider>
+      <AnalyticsProvider />
+    </>
   );
 }

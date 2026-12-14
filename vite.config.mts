@@ -13,12 +13,5 @@ export default defineConfig({
   build: {
     minify: 'oxc',
   },
-  environments: {
-    ssr: {
-      build: {
-        sourcemap: true,
-      },
-    },
-  },
   plugins: [tailwindcss(), cloudflare(), reactRouter()],
 });

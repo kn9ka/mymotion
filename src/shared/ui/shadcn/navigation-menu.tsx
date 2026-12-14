@@ -1,5 +1,3 @@
-'use client';
-
 import {
   motion,
   useScroll,
@@ -9,8 +7,8 @@ import {
 import { Navigation, Menu } from 'lucide-react';
 import * as React from 'react';
 
-import { ThemeToggle } from '@/shared/ui/shadcn/theme-toggle';
 import { cn } from '@/shared/lib/utils';
+import { ThemeToggle } from '@/shared/ui/shadcn/theme-toggle';
 
 const navItems = [
   { name: 'Home', href: '#webgl' },

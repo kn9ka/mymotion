@@ -71,7 +71,6 @@ the new deployment and domain have been checked.
 ```text
 src/
   app/
-    entry.server.tsx   # streaming SSR using Web Streams
     providers/        # theme and analytics
     routes/           # homepage, health endpoint, and 404
     root.tsx          # HTML document and application shell
@@ -87,6 +86,14 @@ The Cloudflare Vite plugin 2 generates binding and runtime declarations in
 `.cloudflare/types/` during development and builds. Regenerate Worker and route
 types separately with `npm run cf-typegen`. Generated files in `.cloudflare/`
 and `.react-router/` are local build artifacts.
+
+React Router supplies the [default Web Streams server entry](https://reactrouter.com/changelog#v820) for this Workers app;
+there is no custom `entry.server.tsx`. App-wide providers and the background live
+in `src/app/root.tsx`.
+
+Knip's React Router plugin still assumes the Node adapter when no custom server
+entry exists. Its `@react-router/node` dependency report is ignored because this
+app uses the framework's Web Streams entry.
 
 ## Other commands
 

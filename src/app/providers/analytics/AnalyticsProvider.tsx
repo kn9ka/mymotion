@@ -16,24 +16,14 @@ export const AnalyticsProvider = () => {
       return;
     }
 
-    let timeoutId: number | null = null;
-
-    const removeInteractionListeners = () => {
-      window.removeEventListener('pointerdown', loadOnInteraction);
-      window.removeEventListener('keydown', loadOnInteraction);
-      window.removeEventListener('touchstart', loadOnInteraction);
-    };
+    const controller = new AbortController();
+    let timeoutId: number | undefined;
 
     const loadAnalytics = () => {
-      window.removeEventListener('load', scheduleAnalyticsLoad);
-
-      if (timeoutId != null) {
-        window.clearTimeout(timeoutId);
-        timeoutId = null;
-      }
+      controller.abort();
+      window.clearTimeout(timeoutId);
 
       if (document.getElementById(ANALYTICS_SCRIPT_ID) != null) {
-        removeInteractionListeners();
         return;
       }
 
@@ -49,44 +39,31 @@ export const AnalyticsProvider = () => {
       };
       window.gtag('js', new Date());
       window.gtag('config', ANALYTICS_MEASUREMENT_ID);
-
-      removeInteractionListeners();
     };
 
     const scheduleAnalyticsLoad = () => {
       timeoutId = window.setTimeout(loadAnalytics, 1500);
     };
 
-    const loadOnInteraction = () => {
-      if (timeoutId != null) {
-        window.clearTimeout(timeoutId);
-        timeoutId = null;
-      }
-
-      loadAnalytics();
-    };
-
-    window.addEventListener('pointerdown', loadOnInteraction, {
-      passive: true,
-    });
-    window.addEventListener('keydown', loadOnInteraction);
-    window.addEventListener('touchstart', loadOnInteraction, {
-      passive: true,
-    });
+    for (const event of ['pointerdown', 'keydown', 'touchstart']) {
+      window.addEventListener(event, loadAnalytics, {
+        passive: true,
+        signal: controller.signal,
+      });
+    }
 
     if (document.readyState === 'complete') {
       scheduleAnalyticsLoad();
     } else {
-      window.addEventListener('load', scheduleAnalyticsLoad, { once: true });
+      window.addEventListener('load', scheduleAnalyticsLoad, {
+        once: true,
+        signal: controller.signal,
+      });
     }
 
     return () => {
-      if (timeoutId != null) {
-        window.clearTimeout(timeoutId);
-      }
-
-      removeInteractionListeners();
-      window.removeEventListener('load', scheduleAnalyticsLoad);
+      controller.abort();
+      window.clearTimeout(timeoutId);
     };
   }, []);
 

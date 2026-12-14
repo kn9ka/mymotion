@@ -15,13 +15,7 @@
     "types": ["node", "vite/client"],
     "rootDirs": [".", "./.react-router/types"],
     "paths": {
-      // FSD
-      "@/app/*": ["./src/app/*"],
-      "@/pages/*": ["./src/pages/*"],
-      "@/widgets/*": ["./src/widgets/*"],
-      "@/features/*": ["./src/features/*"],
-      "@/entities/*": ["./src/entities/*"],
-      "@/shared/*": ["./src/shared/*"]
+      "@/*": ["./src/*"]
     },
     "strict": true,
     "skipLibCheck": true
