@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import './background-paths.css';
 
 function FloatingPaths({ position }: { position: number }) {
   const paths = Array.from({ length: 36 }, (_, i) => ({
@@ -22,22 +22,16 @@ function FloatingPaths({ position }: { position: number }) {
       >
         <title>Background Paths</title>
         {paths.map((path) => (
-          <motion.path
+          <path
             key={path.id}
+            className="background-path"
             d={path.d}
             stroke="currentColor"
             strokeWidth={path.width}
             strokeOpacity={0.1 + path.id * 0.03}
-            initial={{ pathLength: 0.3, pathSpacing: 1, opacity: 0.6 }}
-            animate={{
-              pathLength: 1,
-              opacity: [0.3, 0.6, 0.3],
-              pathOffset: [0, 1, 0],
-            }}
-            transition={{
-              duration: 20 + ((path.id * 7 + position + 10) % 10),
-              repeat: Number.POSITIVE_INFINITY,
-              ease: 'linear',
+            pathLength={1}
+            style={{
+              animationDuration: `${20 + ((path.id * 7 + position + 10) % 10)}s`,
             }}
           />
         ))}
@@ -48,7 +42,7 @@ function FloatingPaths({ position }: { position: number }) {
 
 export function BackgroundPaths() {
   return (
-    <div className="fixed inset-0 z-0">
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
       <FloatingPaths position={1} />
       <FloatingPaths position={-1} />
     </div>

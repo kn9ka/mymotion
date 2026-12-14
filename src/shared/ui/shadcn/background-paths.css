@@ -1,0 +1,28 @@
+.background-path {
+  opacity: 0.45;
+  stroke-dasharray: 0.3 1;
+  stroke-dashoffset: 0;
+  animation: background-path-flow 25s linear infinite;
+}
+
+/* Keep opacity static: compositing it while repainting SVG strokes can hide
+   unrelated page layers. Match both ends of the stroke animation as well. */
+@keyframes background-path-flow {
+  0%,
+  100% {
+    stroke-dasharray: 0.3 1;
+    stroke-dashoffset: 0;
+  }
+
+  50% {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .background-path {
+    stroke-dasharray: none;
+    animation: none;
+  }
+}

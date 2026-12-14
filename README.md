@@ -66,6 +66,14 @@ Once a custom domain is configured, deploying also applies its domain settings;
 Cloudflare manages the HTTPS certificate. Keep the previous host available until
 the new deployment and domain have been checked.
 
+## Error monitoring
+
+Cloudflare Workers Logs and Issues collect server failures. View them under
+**Workers & Pages → mymotion → Observability**. Issues automations, managed in
+Cloudflare separately from deployment, email the account owner on a new issue
+and when an issue returns after an hour of inactivity. Errors that happen only
+in a visitor's browser are not collected.
+
 ## Project structure
 
 ```text

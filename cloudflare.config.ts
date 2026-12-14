@@ -8,6 +8,9 @@ export default defineConfig({
     workersDev: true,
     observability: {
       enabled: true,
+      issues: {
+        enabled: true,
+      },
     },
     domains: ['knyaka.dev'],
   },
