@@ -54,7 +54,6 @@
     ".react-router/**/*",
     ".wrangler/**/*",
     ".cloudflare/**/*",
-    "worker-configuration.d.ts",
     "**/*.md",
     "**/*.mdx",
     "public/*",

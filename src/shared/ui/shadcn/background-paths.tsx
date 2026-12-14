@@ -30,14 +30,14 @@ function FloatingPaths({ position }: { position: number }) {
             stroke="currentColor"
             strokeWidth={path.width}
             strokeOpacity={0.1 + path.id * 0.03}
-            initial={{ pathLength: 0.3, opacity: 0.6 }}
+            initial={{ pathLength: 0.3, pathSpacing: 1, opacity: 0.6 }}
             animate={{
               pathLength: 1,
               opacity: [0.3, 0.6, 0.3],
               pathOffset: [0, 1, 0],
             }}
             transition={{
-              duration: 20 + Math.random() * 10,
+              duration: 20 + ((path.id * 7 + position + 10) % 10),
               repeat: Number.POSITIVE_INFINITY,
               ease: 'linear',
             }}

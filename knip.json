@@ -1,5 +1,6 @@
 {
   "$schema": "./node_modules/knip/schema.json",
+  "entry": ["cloudflare.config.ts", "workers/app.ts"],
   "react-router": {
     "config": ["react-router.config.ts"]
   }

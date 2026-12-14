@@ -25,21 +25,21 @@ type Pages = {
 };
 
 type RouteFiles = {
-  "root.tsx": {
+  "root.tsx": | {
     id: "root";
     page: "/" | "/health" | "/*";
   };
-  "./routes/index.tsx": {
+  "./routes/index.tsx": | {
     id: "routes/index";
-    page: "/";
+    page: | "/";
   };
-  "./routes/health.ts": {
+  "./routes/health.ts": | {
     id: "routes/health";
-    page: "/health";
+    page: | "/health";
   };
-  "./routes/not-found.tsx": {
+  "./routes/not-found.tsx": | {
     id: "routes/not-found";
-    page: "/*";
+    page: | "/*";
   };
 };
 

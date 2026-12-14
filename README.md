@@ -1,14 +1,14 @@
 # mymotion
 
 Personal portfolio for [knyaka.dev](https://knyaka.dev), built with React 19,
-React Router 7 framework mode, Vite 8, Tailwind CSS 4, and Framer Motion.
+React Router 8 framework mode, Vite 8, Tailwind CSS 4, and Framer Motion.
 
 The app runs on Cloudflare Workers with server-side rendering. Cloudflare serves
 the built JavaScript, CSS, fonts, and public files as static assets.
 
 ## Development
 
-Use Node.js 22.19 or newer and npm:
+Use a supported Node.js release (22.23+, 24.22+, or 26.12+) and npm:
 
 ```bash
 npm ci
@@ -34,7 +34,7 @@ changing application code or Worker configuration. To validate the deployment
 bundle without publishing it:
 
 ```bash
-npx wrangler deploy --dry-run
+npx cf deploy --prebuilt --dry-run
 ```
 
 Check `/` for the homepage, `/health` for a plain-text `200` response, and an
@@ -46,7 +46,7 @@ one-year caching.
 Sign in to the Cloudflare account that owns the site, then deploy:
 
 ```bash
-npx wrangler login
+npx cf auth login
 npm run deploy
 ```
 
@@ -54,9 +54,9 @@ The deploy script builds the app before uploading the Worker and static assets.
 The deployment serves [knyaka.dev](https://knyaka.dev) and
 [mymotion.kn9kaa.workers.dev](https://mymotion.kn9kaa.workers.dev). The Worker
 name, compatibility date, logging, and domain settings are managed in
-`wrangler.jsonc`.
+`cloudflare.config.ts`.
 
-For CI, use `npm ci`, the verification commands above, and `npx wrangler deploy`.
+For CI, use `npm ci`, the verification commands above, and `npx cf deploy --prebuilt`.
 Configure `CLOUDFLARE_API_TOKEN` as a CI secret and `CLOUDFLARE_ACCOUNT_ID` as a CI
 variable for the intended account. The current app needs no runtime secrets,
 database, or storage bindings.
@@ -79,17 +79,14 @@ src/
   shared/             # theme helpers and reusable UI
 workers/
   app.ts              # Worker fetch handler delegating to React Router
-wrangler.jsonc        # Worker deployment configuration
+cloudflare.config.ts # typed Worker deployment configuration
 ```
 
-`build/client` contains static assets; `build/server` contains the Worker bundle
-and generated deployment configuration. Generated files in `build/`,
-`.react-router/`, `.wrangler/`, and `worker-configuration.d.ts` are local build
-artifacts. Regenerate Worker and route types with `npm run cf-typegen`.
-
-The Cloudflare Vite plugin stays on its maintained 1.x line for compatibility
-with React Router 7's build layout. Moving to plugin 2.x and the `cf` CLI requires
-a separate framework integration update.
+`.cloudflare/output/v1/` contains the deployable Worker bundle and static assets.
+The Cloudflare Vite plugin 2 generates binding and runtime declarations in
+`.cloudflare/types/` during development and builds. Regenerate Worker and route
+types separately with `npm run cf-typegen`. Generated files in `.cloudflare/`
+and `.react-router/` are local build artifacts.
 
 ## Other commands
 

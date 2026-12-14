@@ -29,9 +29,15 @@ const backgroundVariants = {
   },
 };
 
+const noopSubscribe = () => () => {};
+
 export const ThemeToggle = ({ className }: { className?: string }) => {
   const { theme, toggleTheme } = useTheme();
-  const [isMounted, setMounted] = React.useState(false);
+  const isMounted = React.useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false,
+  );
   const layout = {
     button: 'h-9 w-17 p-1',
     skeletonKnob: 'size-7',
@@ -50,10 +56,6 @@ export const ThemeToggle = ({ className }: { className?: string }) => {
     knobLightX: 32,
     knobIcon: 'size-3.5',
   };
-
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
 
   if (!isMounted) {
     return (

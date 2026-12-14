@@ -61,7 +61,6 @@
     "public",
     ".wrangler",
     ".react-router",
-    ".cloudflare",
-    "worker-configuration.d.ts"
+    ".cloudflare"
   ]
 }

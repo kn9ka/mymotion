@@ -30,7 +30,8 @@
     "**/*.ts",
     "**/*.tsx",
     "vite.config.mts",
-    ".react-router/types/**/*"
+    ".react-router/types/**/*",
+    ".cloudflare/types/**/*"
   ],
-  "exclude": ["node_modules", "build", ".wrangler", ".cloudflare"]
+  "exclude": ["node_modules", "build", ".wrangler", ".cloudflare/output"]
 }
