@@ -56,5 +56,12 @@
       }
     }
   ],
-  "ignorePatterns": ["build/*", "public"]
+  "ignorePatterns": [
+    "build/*",
+    "public",
+    ".wrangler",
+    ".react-router",
+    ".cloudflare",
+    "worker-configuration.d.ts"
+  ]
 }

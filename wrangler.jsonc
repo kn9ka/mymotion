@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mymotion",
+  "main": "./workers/app.ts",
+  "compatibility_date": "2026-12-14",
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "knyaka.dev",
+      "custom_domain": true
+    }
+  ],
+  "observability": {
+    "enabled": true
+  },
+  "upload_source_maps": true
+}

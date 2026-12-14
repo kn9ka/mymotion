@@ -6,20 +6,20 @@
   "scripts": {
     "build": "react-router build",
     "build:dev": "react-router build --mode development",
+    "cf-typegen": "wrangler types && react-router typegen",
+    "deploy": "npm run build && wrangler deploy",
     "dev": "react-router dev",
     "fmt": "oxfmt",
     "lint": "oxlint .",
     "lint:style": "stylelint \"**/*.css\"",
-    "start": "react-router-serve build/server/index.js",
-    "types": "react-router typegen && oxlint --type-aware --type-check",
+    "preview": "vite preview",
+    "types": "npm run cf-typegen && oxlint --type-aware --type-check",
     "upgrade-interactive": "npx npm-check-updates --interactive --format group"
   },
   "dependencies": {
     "@fontsource-variable/noto-sans": "^5.2.10",
     "@fontsource-variable/playfair-display": "^5.2.8",
     "@radix-ui/react-slot": "^1.2.4",
-    "@react-router/node": "^7.14.2",
-    "@react-router/serve": "^7.14.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cobe": "^2.0.1",
@@ -28,11 +28,12 @@
     "lucide-react": "^1.8.0",
     "react": "19.2.5",
     "react-dom": "19.2.5",
-    "react-router": "^7.14.2",
+    "react-router": "^7.18.7",
     "tailwind-merge": "^3.5.0"
   },
   "devDependencies": {
-    "@react-router/dev": "^7.14.2",
+    "@cloudflare/vite-plugin": "^1.72.2",
+    "@react-router/dev": "^7.18.7",
     "@tailwindcss/vite": "^4.2.4",
     "@types/node": "^25.6.0",
     "@types/react": "^19.2.14",
@@ -44,6 +45,10 @@
     "stylelint-config-standard": "^40.0.0",
     "tailwindcss": "^4.2.4",
     "typescript": "^6.0.3",
-    "vite": "^8.0.9"
+    "vite": "^8.0.9",
+    "wrangler": "^4.173.1"
+  },
+  "engines": {
+    "node": ">=22.19.0"
   }
 }
