@@ -42,7 +42,10 @@ function FloatingPaths({ position }: { position: number }) {
 
 export function BackgroundPaths() {
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
+    <div
+      aria-hidden="true"
+      className="background-paths pointer-events-none fixed inset-0 z-0"
+    >
       <FloatingPaths position={1} />
       <FloatingPaths position={-1} />
     </div>

@@ -1,3 +1,8 @@
+.background-paths {
+  contain: strict;
+  transform: translateZ(0);
+}
+
 .background-path {
   opacity: 0.45;
   stroke-dasharray: 0.3 1;
