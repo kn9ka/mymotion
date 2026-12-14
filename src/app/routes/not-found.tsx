@@ -2,6 +2,8 @@ import { useNavigate } from 'react-router';
 
 import { NotFound } from '@/pages/not-found';
 
+import type { Route } from './+types/not-found';
+
 const NotFoundPage = () => {
   const navigate = useNavigate();
   const goBack = () => navigate(-1);
@@ -16,6 +18,10 @@ export function loader() {
       'X-Robots-Tag': 'noindex',
     },
   });
+}
+
+export function headers({ errorHeaders }: Route.HeadersArgs) {
+  return errorHeaders ?? {};
 }
 
 export default function NotFoundRoute() {

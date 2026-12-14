@@ -45,7 +45,7 @@ export const NotFound = ({
   onBack,
 }: NotFoundProps) => {
   return (
-    <div className="flex flex-col justify-center items-center px-4 h-[88vh] bg-background">
+    <div className="flex min-h-dvh flex-col items-center justify-center bg-background px-4 py-8">
       <AnimatePresence mode="wait">
         <motion.div
           className="text-center"
