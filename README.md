@@ -24,6 +24,7 @@ Workers runtime during development.
 npm run types
 npm run lint
 npm run lint:style
+npm run knip
 npm run build
 npm run preview
 ```

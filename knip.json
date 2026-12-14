@@ -1,0 +1,6 @@
+{
+  "$schema": "./node_modules/knip/schema.json",
+  "react-router": {
+    "config": ["react-router.config.ts"]
+  }
+}
